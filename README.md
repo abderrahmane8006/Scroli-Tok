@@ -18,12 +18,12 @@ Le projet distingue deux environnements : une expérimentation **Offline** sur p
 
 - Feed vertical personnalisé avec lecture automatique et suivi du temps de visionnage.
 - Inscription, connexion sécurisée par JWT et sélection des centres d'intérêt pour le cold start.
-- Catalogue de démonstration de 62 vidéos couvrant 31 catégories.
+- Catalogue de démonstration couvrant 31 catégories (jusqu’à 5 vidéos par catégorie via `data/demo/videos.csv`).
 - Likes, favoris, historique, exploration par catégorie et profil utilisateur.
 - Collecte des événements `view`, `skip`, `replay`, `like`, `unlike`, `favorite`, `unfavorite`.
 - Recommandations dynamiques accompagnées d'explications.
 - Pipeline collaboratif Online avec réentraînement périodique et publication atomique des modèles.
-- Dashboard séparant l'activité personnelle, les statistiques Online et l'évaluation Offline (selon les résultats intégrés).
+- Dashboard centré sur l’activité personnelle de l’utilisateur connecté (vidéos visionnées, temps cumulé, likes, favoris, ratio moyen et préférences).
 
 ## Architecture
 
@@ -154,6 +154,14 @@ python -m uvicorn app.main:app --reload
 ```
 
 Application : `http://127.0.0.1:8000/` — Documentation API : `http://127.0.0.1:8000/docs`.
+
+> **Note Windows :** si le port 8000 est indisponible ou bloqué (`WinError 10013`), lancer Uvicorn sur un port libre, par exemple :
+
+```powershell
+python -m uvicorn app.main:app --reload --port 8888
+```
+
+Dans ce cas, accéder à l’application sur `http://127.0.0.1:8888/` et à la documentation API sur `http://127.0.0.1:8888/docs`.
 
 Si les médias ne sont pas présents, consulter `scripts/download_videos.py` et les sources/licences du catalogue `data/demo/videos.csv` avant de les récupérer.
 
